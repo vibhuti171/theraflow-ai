@@ -153,25 +153,43 @@ function Contact() {
               </div>
 
               <div className="pt-6 border-t border-white/20">
-                <p className="text-sm text-white/90 mb-3">Follow us on social media</p>
-                <div className="flex gap-3">
+                <p className="text-sm text-white/90 mb-3">Connect with our team</p>
+                <div className="flex gap-3 flex-wrap">
+                  <a
+                    href="https://www.linkedin.com/in/kashika-malhotra-0519a7289/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+                    aria-label="Kashika LinkedIn"
+                  >
+                    in
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/anushka-singh-aa2695293/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+                    aria-label="Anushka LinkedIn"
+                  >
+                    in
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/shreya-jaiswal17/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+                    aria-label="Shreya LinkedIn"
+                  >
+                    in
+                  </a>
                   <a
                     href="https://www.linkedin.com/in/vibhutimehta17/"
                     target="_blank"
                     rel="noreferrer"
                     className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="LinkedIn"
+                    aria-label="Vibhuti LinkedIn"
                   >
                     in
-                  </a>
-                  <a
-                    href="https://www.instagram.com/vibhuti_mehta17/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="Instagram"
-                  >
-                    📷
                   </a>
                 </div>
               </div>

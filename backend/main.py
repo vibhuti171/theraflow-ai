@@ -184,7 +184,7 @@ app = FastAPI(
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://theraflow-ai-vska.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
