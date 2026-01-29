@@ -1,7 +1,3 @@
-# ============================================================================
-# Speech Therapy Assistant Backend - Dockerfile
-# ============================================================================
-
 FROM python:3.11-slim
 
 # Set working directory
@@ -21,16 +17,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     portaudio19-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy requirements file
-COPY requirements.txt .
+# Copy requirements file from backend folder
+COPY backend/requirements.txt .
 
 # Create a modified requirements file for Linux (exclude Windows-specific packages)
 RUN grep -v "pywin32" requirements.txt | grep -v "pyttsx3" > requirements-linux.txt \
     && pip install --no-cache-dir -r requirements-linux.txt \
     && pip install --no-cache-dir pyttsx3==2.90
 
-# Copy application code
-COPY . .
+# Copy backend application code
+COPY backend/ .
 
 # Create necessary directories
 RUN mkdir -p audio_samples progress_logs
