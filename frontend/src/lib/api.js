@@ -4,7 +4,10 @@ const API_BASE_URL =
 export const apiClient = {
   /* ---------------- Start Exercise (optional, future use) ---------------- */
   async startExercise(exerciseText, duration = 5) {
-    const res = await fetch(`${API_BASE_URL}/api/exercise/start`, {
+    const url = `${API_BASE_URL}/api/exercise/start`
+    console.log("[API] Starting exercise at:", url)
+    
+    const res = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -16,7 +19,9 @@ export const apiClient = {
     })
 
     if (!res.ok) {
-      throw new Error("Failed to start exercise")
+      const errorText = await res.text()
+      console.error("[API] Start exercise failed:", res.status, errorText)
+      throw new Error(`Failed to start exercise: ${res.status} - ${errorText}`)
     }
 
     return res.json()
@@ -28,13 +33,18 @@ export const apiClient = {
     formData.append("audio", audioBlob, "recording.wav")
     formData.append("exercise_text", exerciseText)
 
-    const res = await fetch(`${API_BASE_URL}/api/exercise/submit`, {
+    const url = `${API_BASE_URL}/api/exercise/submit`
+    console.log("[API] Submitting audio to:", url)
+
+    const res = await fetch(url, {
       method: "POST",
       body: formData,
     })
 
     if (!res.ok) {
-      throw new Error("Failed to submit audio")
+      const errorText = await res.text()
+      console.error("[API] Audio submission failed:", res.status, errorText)
+      throw new Error(`Failed to submit audio: ${res.status} - ${errorText}`)
     }
 
     return res.json()
@@ -42,15 +52,17 @@ export const apiClient = {
 
   /* ---------------- Generate Custom Exercises (USED) ---------------- */
   async generateCustomExercises(type, count = 5) {
-    const res = await fetch(
-      `${API_BASE_URL}/api/exercises/generate?type=${type}&count=${count}`,
-      {
-        method: "GET",
-      }
-    )
+    const url = `${API_BASE_URL}/api/exercises/generate?type=${type}&count=${count}`
+    console.log("[API] Fetching exercises from:", url)
+    
+    const res = await fetch(url, {
+      method: "GET",
+    })
 
     if (!res.ok) {
-      throw new Error("Failed to generate exercises")
+      const errorText = await res.text()
+      console.error("[API] Exercise generation failed:", res.status, errorText)
+      throw new Error(`Failed to generate exercises: ${res.status} - ${errorText}`)
     }
 
     return res.json()

@@ -359,15 +359,18 @@ export default function ExerciseRunner() {
     
     const loadExercises = async () => {
       setLoading(true)
+      console.log("[ExerciseRunner] Loading exercises for type:", exerciseType, "count:", exerciseCount)
       try {
         const res = await apiClient.generateCustomExercises(exerciseType || "general", exerciseCount)
+        console.log("[ExerciseRunner] Received exercises:", res)
         if (res.exercises && res.exercises.length > 0) {
           setExercises(res.exercises)
         } else {
+          console.warn("[ExerciseRunner] No exercises returned, using fallback")
           setExercises(["Please say anything to test your speech clarity"])
         }
       } catch (err) {
-        console.error("Failed to load exercises:", err)
+        console.error("[ExerciseRunner] Failed to load exercises:", err.message)
         setExercises(["Please say anything to test your speech clarity"])
       } finally {
         setLoading(false)
