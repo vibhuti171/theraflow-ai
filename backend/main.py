@@ -181,19 +181,16 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS middleware
-
+# CORS middleware - must be added FIRST before any routes
+# Using wildcard for debugging - can be restricted later
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://theraflow-ai-vska.vercel.app",
-        "http://localhost:3000",
-        "http://localhost:5173",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=["*"],  # Allow all origins for now to debug
+    allow_credentials=False,  # Must be False when using "*" origins
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
     allow_headers=["*"],
     expose_headers=["*"],
+    max_age=86400,  # Cache preflight for 24 hours
 )
 
 
@@ -235,6 +232,16 @@ def get_modules():
         logger.error(f"Failed to import modules: {e}")
         raise HTTPException(status_code=500, detail=f"Module initialization failed: {str(e)}")
 
+# Root endpoint
+@app.get("/")
+async def root():
+    """Root endpoint"""
+    return {
+        "message": "TheraFlow AI Speech Therapy API",
+        "status": "running",
+        "docs": "/docs"
+    }
+
 # Health check
 @app.get("/health")
 async def health_check():
@@ -242,7 +249,8 @@ async def health_check():
     return {
         "status": "healthy",
         "timestamp": datetime.utcnow().isoformat(),
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "cors": "enabled"
     }
 
 # Contact Us - Send message via email
