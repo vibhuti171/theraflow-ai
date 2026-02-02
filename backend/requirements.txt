@@ -39,7 +39,8 @@ sounddevice==0.4.7
 # TEXT-TO-SPEECH
 # ============================================================================
 pyttsx3==2.90
-pywin32==306
+# pywin32 is Windows-only, don't include in production requirements
+# pywin32==306
 
 # ============================================================================
 # ADDITIONAL UTILITIES
