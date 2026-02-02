@@ -33,12 +33,13 @@ numpy>=1.26.0
 scipy>=1.11.4
 soundfile==0.12.1
 pydub==0.25.1
-sounddevice==0.4.7
+# sounddevice - not used, removed for Linux compatibility
 
 # ============================================================================
-# TEXT-TO-SPEECH
+# TEXT-TO-SPEECH (optional on Linux)
 # ============================================================================
-pyttsx3==2.90
+# pyttsx3 - optional, may not work on Linux without audio drivers
+# pyttsx3==2.90
 # pywin32 is Windows-only, don't include in production requirements
 # pywin32==306
 

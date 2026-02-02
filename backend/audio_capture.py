@@ -1,18 +1,33 @@
-import pyaudio
 import wave
 import numpy as np
 import struct
 import time
+import logging
+
+logger = logging.getLogger(__name__)
+
+# PyAudio is optional - only works on systems with audio hardware
+try:
+    import pyaudio
+    PYAUDIO_AVAILABLE = True
+except ImportError:
+    logger.warning("PyAudio not available - audio capture disabled (expected on Railway)")
+    PYAUDIO_AVAILABLE = False
+    pyaudio = None
 
 class AudioCapture:
     def __init__(self, rate=16000, chunk=320, channels=1):
         self.rate = rate
         self.chunk = chunk
         self.channels = channels
-        self.format = pyaudio.paInt16
+        self.format = pyaudio.paInt16 if PYAUDIO_AVAILABLE else None
         
     def record_audio(self, duration=5, output_file="recording.wav"):
         """Record audio from microphone"""
+        if not PYAUDIO_AVAILABLE:
+            logger.warning("Audio capture not available - PyAudio not installed")
+            return None
+            
         p = pyaudio.PyAudio()
         
         stream = p.open(
