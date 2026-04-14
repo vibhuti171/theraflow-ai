@@ -4,8 +4,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const PHYSIO_HTTP_BASE = "https://speech-therapist-1.onrender.com";
-const PHYSIO_WS_BASE = "wss://speech-therapist-1.onrender.com/ws";
+const PHYSIO_HTTP_BASE = "https://raiselegexercise.onrender.com";
+const PHYSIO_WS_BASE = "wss://raiselegexercise.onrender.com/ws";
 
 export default function Physiotherapy() {
   const { user, isAuthenticated, loginWithRedirect } = useAuth0();
