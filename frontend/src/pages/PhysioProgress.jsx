@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import axios from "axios";
 
-const PHYSIO_HTTP_BASE = "https://speech-therapist-1.onrender.com";
+const PHYSIO_HTTP_BASE = "https://raiselegexercise.onrender.com";
 
 export default function PhysioProgress() {
   const { user, isAuthenticated, loginWithRedirect } = useAuth0();
