@@ -1,6 +1,6 @@
 // src/pages/Physiotherapy.jsx
 import { useEffect, useRef, useState } from "react";
-import { useAuth0 } from "@auth0/auth0-react";
+import { useAuth } from "../lib/AuthContext";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -8,7 +8,7 @@ const PHYSIO_HTTP_BASE = "https://raiselegexercise.onrender.com";
 const PHYSIO_WS_BASE = "wss://raiselegexercise.onrender.com/ws";
 
 export default function Physiotherapy() {
-  const { user, isAuthenticated, loginWithRedirect } = useAuth0();
+  const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const videoRef = useRef(null);
@@ -22,11 +22,11 @@ export default function Physiotherapy() {
     "When you start, we’ll use your camera to guide your leg raise form."
   );
 
-  const authUserId = isAuthenticated ? user.sub : null;
+  const authUserId = isAuthenticated ? user?.uid : null;
 
   const ensureLogin = async () => {
     if (!isAuthenticated) {
-      await loginWithRedirect();
+      navigate('/login');
       return false;
     }
     return true;
@@ -189,7 +189,17 @@ export default function Physiotherapy() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#E8E7FF] to-[#C9D4FF] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-5xl rounded-[32px] shadow-2xl bg-white/80 backdrop-blur-md border border-[#E6E2FF] px-6 py-8 md:px-10 md:py-10 grid md:grid-cols-[1.3fr_1fr] gap-10">
+      <div className="w-full max-w-5xl rounded-[32px] shadow-2xl bg-white/80 backdrop-blur-md border border-[#E6E2FF] px-6 py-8 md:px-10 md:py-10">
+        {/* Back Button */}
+        <button
+          onClick={() => navigate("/physio-exercise-select")}
+          className="mb-6 flex items-center gap-2 text-[#17153B] hover:text-[#4B3BCB] transition-colors"
+        >
+          <span>←</span>
+          <span className="font-medium">Back to Exercises</span>
+        </button>
+        
+        <div className="grid md:grid-cols-[1.3fr_1fr] gap-10">
         {/* Left side */}
         <div className="flex flex-col justify-center gap-6">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-medium text-[#4B3BCB] shadow-sm w-fit">
@@ -233,7 +243,7 @@ export default function Physiotherapy() {
             </button>
 
             <p className="text-xs text-slate-500">
-              Your Auth0 id is used as <code>user_id</code> for the physio model.
+              Your Firebase user ID is used as <code>user_id</code> for the physio model.
             </p>
           </div>
         </div>
@@ -255,6 +265,7 @@ export default function Physiotherapy() {
               className="absolute inset-0 w-full h-full object-cover rounded-[28px] border border-white/20 shadow-lg"
             />
           </div>
+        </div>
         </div>
       </div>
     </div>
