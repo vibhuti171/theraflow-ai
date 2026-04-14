@@ -286,8 +286,8 @@ const LoginPage = () => {
           >
             <MessageCircle className="w-8 h-8 text-white" />
           </motion.div>
-          <h1 className="text-3xl font-bold text-white mb-2">Speech Therapy</h1>
-          <p className="text-slate-400">Your personal speech improvement companion</p>
+          <h1 className="text-3xl font-bold text-white mb-2">VIO</h1>
+          <p className="text-slate-400">Your personal AI-powered therapy platform</p>
         </div>
 
         {/* Main Card */}

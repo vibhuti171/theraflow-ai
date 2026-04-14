@@ -40,7 +40,7 @@ function About() {
                 ✨ Our Story
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-[#17153B]">
-                About TheraFlow AI
+                About VIO
               </h1>
               <p className="text-base md:text-lg text-slate-700 max-w-2xl mx-auto">
                 Empowering patients to practice therapy at home with AI-powered guidance and clinician-grade tracking.

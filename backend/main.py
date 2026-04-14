@@ -237,7 +237,7 @@ def get_modules():
 async def root():
     """Root endpoint"""
     return {
-        "message": "TheraFlow AI Speech Therapy API",
+        "message": "VIO Speech Therapy API",
         "status": "running",
         "docs": "/docs"
     }

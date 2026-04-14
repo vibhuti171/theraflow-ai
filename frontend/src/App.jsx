@@ -1,20 +1,3 @@
-// import "./index.css";
-// import Home from "./Home";
-// import StartTherapyModal from "./components/SpeechSession";
-// import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
-// function App() {
-//   return (
-//     <Router>
-//       <Routes>
-//         <Route path="/" element={<Home />} />
-//         <Route path="/speech-session" element={<StartTherapyModal />} />
-//       </Routes>
-//     </Router>
-//   );
-// }
-
-// export default App;
 import "./index.css";
 import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
@@ -25,8 +8,10 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-d
 import { useAuth } from "./lib/AuthContext";
 import Physiotherapy from "./pages/Physiotherapy";
 import PhysioProgress from "./pages/PhysioProgress";
+import PhysioExerciseSelect from "./pages/PhysioExerciseSelect";
+import LegMarching from "./pages/LegMarching";
+import LegMarchingProgress from "./pages/LegMarchingProgress";
 
-// Protected Route wrapper component
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
   
@@ -84,10 +69,34 @@ function App() {
           } 
         />
         <Route 
+          path="/physio-exercise-select" 
+          element={
+            <ProtectedRoute>
+              <PhysioExerciseSelect />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
           path="/physio-progress" 
           element={
             <ProtectedRoute>
               <PhysioProgress />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/leg-marching" 
+          element={
+            <ProtectedRoute>
+              <LegMarching />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/leg-marching-progress" 
+          element={
+            <ProtectedRoute>
+              <LegMarchingProgress />
             </ProtectedRoute>
           } 
         />
@@ -97,4 +106,3 @@ function App() {
 }
 
 export default App;
-
