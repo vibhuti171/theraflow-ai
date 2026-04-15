@@ -242,9 +242,7 @@ export default function Physiotherapy() {
               View Physiotherapy Progress
             </button>
 
-            <p className="text-xs text-slate-500">
-              Your Firebase user ID is used as <code>user_id</code> for the physio model.
-            </p>
+            
           </div>
         </div>
 
