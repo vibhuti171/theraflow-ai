@@ -22,7 +22,7 @@ function Navbar() {
         className="flex items-center gap-2 cursor-pointer"
         onClick={() => navigate("/")}
       >
-        <img src={Logo} className="h-12 w-16 rounded-full" />
+        <img src={Logo} className="h-12 w-18 rounded-full" />
       </div>
 
       <nav className="hidden md:flex gap-6">
