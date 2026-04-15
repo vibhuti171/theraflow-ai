@@ -6,8 +6,6 @@ import {
   signInWithPopup, 
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signInWithPhoneNumber,
-  RecaptchaVerifier,
   signOut,
   onAuthStateChanged,
   updateProfile
@@ -93,122 +91,6 @@ export const signInWithEmail = async (email, password) => {
   }
 };
 
-// Phone Number Sign In - Setup reCAPTCHA
-export const setupRecaptcha = (containerId, isInvisible = true) => {
-  try {
-    // Clear existing verifier if any
-    if (window.recaptchaVerifier) {
-      window.recaptchaVerifier.clear();
-      window.recaptchaVerifier = null;
-    }
-
-    console.log('Setting up reCAPTCHA with container:', containerId);
-    console.log('Auth object:', auth);
-    
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, containerId, {
-      'size': isInvisible ? 'invisible' : 'normal',
-      'callback': (response) => {
-        // reCAPTCHA solved, allow signInWithPhoneNumber.
-        console.log('reCAPTCHA verified');
-      },
-      'expired-callback': () => {
-        // Response expired. Ask user to solve reCAPTCHA again.
-        console.log('reCAPTCHA expired');
-        if (window.recaptchaVerifier) {
-          window.recaptchaVerifier.clear();
-        }
-      }
-    });
-    
-    console.log('reCAPTCHA verifier created successfully');
-    return window.recaptchaVerifier;
-  } catch (error) {
-    console.error('reCAPTCHA setup error:', error);
-    throw error;
-  }
-};
-
-// Send OTP to phone number
-export const sendPhoneOTP = async (phoneNumber) => {
-  try {
-    const appVerifier = window.recaptchaVerifier;
-    
-    if (!appVerifier) {
-      throw new Error('reCAPTCHA not initialized. Call setupRecaptcha first.');
-    }
-
-    const confirmationResult = await signInWithPhoneNumber(auth, phoneNumber, appVerifier);
-    
-    // SMS sent. Store confirmation result for verification
-    window.confirmationResult = confirmationResult;
-    
-    return { 
-      success: true, 
-      message: 'SMS sent. Please enter the verification code.',
-      confirmationResult 
-    };
-  } catch (error) {
-    console.error('Phone OTP error:', error);
-    
-    // Reset reCAPTCHA on error
-    if (window.recaptchaVerifier) {
-      try {
-        window.recaptchaVerifier.clear();
-      } catch (e) {
-        console.error('Error clearing reCAPTCHA:', e);
-      }
-    }
-    
-    return { 
-      success: false, 
-      error: error.message || 'Failed to send SMS. Please try again.' 
-    };
-  }
-};
-
-// Verify OTP
-export const verifyPhoneOTP = async (otp) => {
-  try {
-    const confirmationResult = window.confirmationResult;
-    
-    if (!confirmationResult) {
-      throw new Error('No confirmation result found. Please request OTP first.');
-    }
-    
-    // Confirm the verification code
-    const result = await confirmationResult.confirm(otp);
-    const user = result.user;
-    
-    // User signed in successfully.
-    // Create user profile in Firestore
-    await createUserProfile(user);
-    
-    // Clean up
-    window.confirmationResult = null;
-    if (window.recaptchaVerifier) {
-      window.recaptchaVerifier.clear();
-      window.recaptchaVerifier = null;
-    }
-    
-    return { success: true, user };
-  } catch (error) {
-    console.error('OTP verification error:', error);
-    
-    let errorMessage = 'Invalid verification code. Please try again.';
-    
-    if (error.code === 'auth/invalid-verification-code') {
-      errorMessage = 'Invalid verification code. Please check and try again.';
-    } else if (error.code === 'auth/code-expired') {
-      errorMessage = 'Verification code expired. Please request a new code.';
-    }
-    
-    return { 
-      success: false, 
-      error: errorMessage 
-    };
-  }
-};
-
 // Sign Out
 export const logOut = async () => {
   try {
@@ -239,7 +121,6 @@ export const createUserProfile = async (user) => {
         email: user.email,
         displayName: user.displayName || 'User',
         photoURL: user.photoURL || null,
-        phoneNumber: user.phoneNumber || null,
         createdAt: serverTimestamp(),
         totalSessions: 0,
         averageScore: 0,

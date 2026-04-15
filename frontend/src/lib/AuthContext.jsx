@@ -5,9 +5,6 @@ import {
   signInWithGoogle, 
   signInWithEmail, 
   signUpWithEmail, 
-  sendPhoneOTP, 
-  verifyPhoneOTP, 
-  setupRecaptcha,
   logOut,
   getUserProfile,
   saveExerciseResult,
@@ -81,31 +78,6 @@ export const AuthProvider = ({ children }) => {
     return result;
   };
 
-  // Phone OTP - Setup
-  const initPhoneAuth = (containerId, isInvisible = true) => {
-    return setupRecaptcha(containerId, isInvisible);
-  };
-
-  // Phone OTP - Send Code
-  const sendOTP = async (phoneNumber) => {
-    setError(null);
-    const result = await sendPhoneOTP(phoneNumber);
-    if (!result.success) {
-      setError(result.error);
-    }
-    return result;
-  };
-
-  // Phone OTP - Verify
-  const verifyOTP = async (otp) => {
-    setError(null);
-    const result = await verifyPhoneOTP(otp);
-    if (!result.success) {
-      setError(result.error);
-    }
-    return result;
-  };
-
   // Sign Out
   const logout = async () => {
     const result = await logOut();
@@ -158,9 +130,6 @@ export const AuthProvider = ({ children }) => {
     loginWithGoogle,
     signUpEmail,
     loginWithEmail,
-    initPhoneAuth,
-    sendOTP,
-    verifyOTP,
     logout,
     saveResult,
     getHistory,

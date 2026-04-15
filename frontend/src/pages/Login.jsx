@@ -5,12 +5,10 @@ import {
   Mail, 
   Lock, 
   User, 
-  Phone, 
   Eye, 
   EyeOff, 
   ArrowRight,
-  MessageCircle,
-  ChevronLeft
+  MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 
@@ -23,14 +21,10 @@ const LoginPage = () => {
     loginWithGoogle, 
     loginWithEmail, 
     signUpEmail,
-    initPhoneAuth,
-    sendOTP,
-    verifyOTP,
     clearError
   } = useAuth();
 
-  const [mode, setMode] = useState('login'); // 'login', 'signup', 'phone'
-  const [phoneStep, setPhoneStep] = useState('number'); // 'number', 'otp'
+  const [mode, setMode] = useState('login'); // 'login', 'signup'
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -40,9 +34,7 @@ const LoginPage = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    displayName: '',
-    phoneNumber: '',
-    otp: ''
+    displayName: ''
   });
 
   // Redirect if already authenticated
@@ -51,54 +43,6 @@ const LoginPage = () => {
       navigate('/dashboard');
     }
   }, [isAuthenticated, authLoading, navigate]);
-
-  // Initialize reCAPTCHA for phone auth
-  useEffect(() => {
-    if (mode === 'phone' && phoneStep === 'number') {
-      // Longer delay to ensure DOM element exists after animation
-      const timer = setTimeout(() => {
-        try {
-          // Check if container exists
-          const container = document.getElementById('recaptcha-container');
-          if (!container) {
-            console.error('reCAPTCHA container not found in DOM');
-            setError('Phone authentication setup failed. Please try a different sign-in method.');
-            return;
-          }
-
-          // Clear existing verifier if any
-          if (window.recaptchaVerifier) {
-            try {
-              window.recaptchaVerifier.clear();
-            } catch (e) {
-              console.log('No existing verifier to clear');
-            }
-          }
-          
-          // Initialize with invisible reCAPTCHA
-          initPhoneAuth('recaptcha-container', true);
-          console.log('reCAPTCHA initialized successfully');
-        } catch (err) {
-          console.error('reCAPTCHA init error:', err);
-          setError('Unable to initialize phone authentication. Please use email or Google sign-in.');
-        }
-      }, 300); // Increased delay for animation
-
-      return () => {
-        clearTimeout(timer);
-      };
-    }
-    
-    // Cleanup when leaving phone mode
-    if (mode !== 'phone' && window.recaptchaVerifier) {
-      try {
-        window.recaptchaVerifier.clear();
-        window.recaptchaVerifier = null;
-      } catch (e) {
-        console.error('Error clearing reCAPTCHA:', e);
-      }
-    }
-  }, [mode, phoneStep, initPhoneAuth]);
 
   // Handle auth errors
   useEffect(() => {
@@ -165,93 +109,14 @@ const LoginPage = () => {
     setLoading(false);
   };
 
-  const handleSendOTP = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-
-    try {
-      let phone = formData.phoneNumber.trim();
-      
-      // Validate phone number format
-      if (!phone) {
-        setError('Please enter a phone number');
-        setLoading(false);
-        return;
-      }
-
-      // Add country code if not present
-      if (!phone.startsWith('+')) {
-        phone = '+91' + phone; // Default to India
-      }
-
-      // Validate phone number (basic check)
-      if (phone.length < 10) {
-        setError('Please enter a valid phone number');
-        setLoading(false);
-        return;
-      }
-
-      const result = await sendOTP(phone);
-      
-      if (result.success) {
-        setPhoneStep('otp');
-        // Optional: Show success message
-        console.log('OTP sent successfully to', phone);
-      } else {
-        setError(result.error || 'Failed to send OTP. Please try again.');
-        // Reset reCAPTCHA is handled in firebase.js
-      }
-    } catch (err) {
-      console.error('Send OTP error:', err);
-      setError('An error occurred. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleVerifyOTP = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-
-    try {
-      const otp = formData.otp.trim();
-      
-      // Validate OTP
-      if (!otp || otp.length !== 6) {
-        setError('Please enter a valid 6-digit OTP');
-        setLoading(false);
-        return;
-      }
-
-      const result = await verifyOTP(otp);
-      
-      if (result.success) {
-        // User signed in successfully
-        navigate('/dashboard');
-      } else {
-        setError(result.error || 'Invalid OTP. Please try again.');
-      }
-    } catch (err) {
-      console.error('Verify OTP error:', err);
-      setError('An error occurred. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const switchMode = (newMode) => {
     setMode(newMode);
     setError('');
-    setPhoneStep('number');
     setFormData({
       email: '',
       password: '',
       confirmPassword: '',
-      displayName: '',
-      phoneNumber: '',
-      otp: ''
+      displayName: ''
     });
   };
 
@@ -294,7 +159,7 @@ const LoginPage = () => {
         <div className="bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20 p-8 shadow-2xl">
           {/* Tabs */}
           <div className="flex bg-white/5 rounded-xl p-1 mb-6">
-            {['login', 'signup', 'phone'].map((tab) => (
+            {['login', 'signup'].map((tab) => (
               <button
                 key={tab}
                 onClick={() => switchMode(tab)}
@@ -304,7 +169,7 @@ const LoginPage = () => {
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                {tab === 'login' ? 'Login' : tab === 'signup' ? 'Sign Up' : 'Phone'}
+                {tab === 'login' ? 'Login' : 'Sign Up'}
               </button>
             ))}
           </div>
@@ -414,94 +279,7 @@ const LoginPage = () => {
               </motion.form>
             )}
 
-            {/* Phone Auth Form */}
-            {mode === 'phone' && (
-              <motion.div
-                key="phone"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-              >
-                {phoneStep === 'number' ? (
-                  <form onSubmit={handleSendOTP} className="space-y-4">
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                      <input
-                        type="tel"
-                        name="phoneNumber"
-                        placeholder="+91 9876543210"
-                        value={formData.phoneNumber}
-                        onChange={handleInputChange}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-white placeholder-slate-400 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20 transition-all"
-                        required
-                      />
-                    </div>
-                    <p className="text-slate-400 text-sm">
-                      Enter your phone number with country code. We'll send you an OTP.
-                    </p>
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-medium py-3 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    >
-                      {loading ? (
-                        <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-                      ) : (
-                        <>
-                          Send OTP
-                          <ArrowRight className="w-5 h-5" />
-                        </>
-                      )}
-                    </button>
-                  </form>
-                ) : (
-                  <form onSubmit={handleVerifyOTP} className="space-y-4">
-                    <button
-                      type="button"
-                      onClick={() => setPhoneStep('number')}
-                      className="flex items-center gap-1 text-slate-400 hover:text-white text-sm mb-2"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      Change Number
-                    </button>
-                    
-                    <div className="relative">
-                      <input
-                        type="text"
-                        name="otp"
-                        placeholder="Enter 6-digit OTP"
-                        value={formData.otp}
-                        onChange={handleInputChange}
-                        maxLength={6}
-                        className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white text-center text-2xl tracking-widest placeholder-slate-400 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20 transition-all"
-                        required
-                      />
-                    </div>
-                    <p className="text-slate-400 text-sm text-center">
-                      OTP sent to {formData.phoneNumber}
-                    </p>
-                    <button
-                      type="submit"
-                      disabled={loading || formData.otp.length !== 6}
-                      className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-medium py-3 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                    >
-                      {loading ? (
-                        <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-                      ) : (
-                        <>
-                          Verify OTP
-                          <ArrowRight className="w-5 h-5" />
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </motion.div>
-            )}
           </AnimatePresence>
-
-          {/* Hidden reCAPTCHA container - Always present for phone auth */}
-          {mode === 'phone' && <div id="recaptcha-container" className="h-0 overflow-hidden"></div>}
 
           {/* Divider */}
           <div className="flex items-center gap-4 my-6">
