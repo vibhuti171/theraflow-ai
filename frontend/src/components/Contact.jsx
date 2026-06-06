@@ -5,8 +5,8 @@ import { useAuth } from "../lib/AuthContext";
 function Contact() {
   const { user } = useAuth();
   const contactInfo = [
-    { icon: "📧", label: "Email", value: "mvibhuti82@gmail.com" },
-    { icon: "📱", label: "Phone", value: "+91 86070 54400" },
+    { icon: "📧", label: "Email", value: "krisharya2k5@gmail.com" },
+    { icon: "📱", label: "Phone", value: "+91 83682 30124" },
   ];
 
   const [formData, setFormData] = useState({
@@ -156,38 +156,11 @@ function Contact() {
                 <p className="text-sm text-white/90 mb-3">Connect with our team</p>
                 <div className="flex gap-3 flex-wrap">
                   <a
-                    href="https://www.linkedin.com/in/kashika-malhotra-0519a7289/"
+                    href="https://www.linkedin.com/in/krish-arya-/"
                     target="_blank"
                     rel="noreferrer"
                     className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="Kashika LinkedIn"
-                  >
-                    in
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/anushka-singh-aa2695293/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="Anushka LinkedIn"
-                  >
-                    in
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/shreya-jaiswal17/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="Shreya LinkedIn"
-                  >
-                    in
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/vibhutimehta17/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="h-10 w-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
-                    aria-label="Vibhuti LinkedIn"
+                    aria-label="Krish LinkedIn"
                   >
                     in
                   </a>
